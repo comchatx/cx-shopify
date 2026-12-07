@@ -10,10 +10,6 @@ REPLACE: README.md in Chinese, in the same order.
 
 REPLACE
 
-## 任务何时运行
-
-REPLACE
-
 ## 费用
 
 REPLACE

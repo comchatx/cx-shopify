@@ -38,3 +38,22 @@ it("ships its skills, its README in English and in Chinese and its license, and 
   expect(packed[0]!.files.map((file) => file.path).sort()).toEqual(["LICENSE", "README.md", "README.zh-CN.md", "package.json", ...skills].sort());
   expect(manifest.files).toEqual(["skills", "README.zh-CN.md"]);
 });
+
+it("names the source and the three fields the gate's manifest declares, in its order, each with a label in both languages and nothing else", () => {
+  type Words = { en: string; zh: string };
+  const source = (manifest.comchatx as unknown as { source: { name: string; help: string; fields: Record<string, { label: Words }> } }).source;
+  expect(source.name).toBe("shopify");
+  expect(source.help).toMatch(/^https:\/\/shopify\.dev\//);
+  expect(Object.keys(source.fields)).toEqual(["store", "client_id", "client_secret"]);
+  for (const [field, { label, ...rest }] of Object.entries(source.fields)) {
+    expect(rest, field).toEqual({});
+    expect(Object.keys(label).sort(), field).toEqual(["en", "zh"]);
+    expect([label.en.trim(), label.zh.trim()].every((one) => one !== ""), field).toBe(true);
+  }
+});
+
+it("ships the one skill the gate's manifest names, skills/shopify/SKILL.md, and each README has no title, since the page prints the name", () => {
+  expect(walk(join(ROOT, "skills")).map((path) => relative(ROOT, path)).filter((path) => path.endsWith("SKILL.md"))).toEqual(["skills/shopify/SKILL.md"]);
+  expect(Object.keys(manifest.comchatx.skills)).toEqual(["shopify"]);
+  for (const readme of ["README.md", "README.zh-CN.md"]) expect(readFileSync(join(ROOT, readme), "utf8"), readme).not.toMatch(/^# /m);
+});

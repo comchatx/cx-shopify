@@ -1,15 +1,15 @@
 {
-  "name": "@comchatx/cx-replace-me",
+  "name": "@comchatx/cx-shopify",
   "version": "0.1.0",
   "description": "REPLACE: the card's line in English, written by the copy page the guide names.",
   "license": "MIT",
   "author": "ComChatX",
-  "homepage": "https://github.com/comchatx/cx-replace-me#readme",
+  "homepage": "https://github.com/comchatx/cx-shopify#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/comchatx/cx-replace-me.git"
+    "url": "git+https://github.com/comchatx/cx-shopify.git"
   },
-  "bugs": "https://github.com/comchatx/cx-replace-me/issues",
+  "bugs": "https://github.com/comchatx/cx-shopify/issues",
   "keywords": [
     "pi-package"
   ],
@@ -29,23 +29,46 @@
   },
   "comchatx": {
     "name": "REPLACE: the name the Plugins page prints",
+    "nameZh": "REPLACE: the name in Chinese",
     "about": "REPLACE: the card's line in Chinese",
     "mark": {
       "line": "REPLACE"
     },
-    "section": "REPLACE",
-    "order": 0,
+    "section": "data",
+    "order": 23,
     "skills": {
-      "cx-replace-me": {
-        "about": {
-          "en": "REPLACE: what the skill tells cx, in English",
-          "zh": "REPLACE: what the skill tells cx, in Chinese"
-        }
+      "shopify": {
+        "zh": "REPLACE: what the skill tells cx, in Chinese",
+        "en": "REPLACE: what the skill tells cx, in English"
       }
     },
-    "builds": [
-      "REPLACE"
-    ]
+    "source": {
+      "name": "shopify",
+      "help": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+      "fields": {
+        "store": {
+          "label": {
+            "en": "REPLACE",
+            "zh": "REPLACE"
+          }
+        },
+        "client_id": {
+          "label": {
+            "en": "REPLACE",
+            "zh": "REPLACE"
+          }
+        },
+        "client_secret": {
+          "label": {
+            "en": "REPLACE",
+            "zh": "REPLACE"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "cx-sources": "^0.2.0"
   },
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "1.5.0",
