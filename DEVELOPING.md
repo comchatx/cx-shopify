@@ -15,7 +15,7 @@ The README's "Connecting your store" is written from Shopify's pages, each named
 
 ## Tests
 
-`npm run typecheck` and `npm test`. `test/package.test.ts`: the pinned pi lists the skill the `comchatx` field names; the package ships its skill, its READMEs and its licence, and nothing else; the source and its three fields, each labelled in both languages; the one skill the gate's manifest names, and READMEs with no title. `test/template.test.ts` fails until no placeholder of the template is left.
+`npm run typecheck` and `npm test`. `test/package.test.ts`: the pinned pi lists the skill and the templates the `comchatx` field names, each template in Chinese there and sending its own description; the package ships its skill, its templates, its READMEs and its licence, and nothing else; the source and its three fields, each labelled in both languages; the one skill the gate's manifest names, and READMEs with no title. `test/template.test.ts` fails until no placeholder of the template is left.
 
 ## Release
 
