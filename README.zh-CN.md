@@ -14,7 +14,7 @@
 2. 在电脑上打开店铺后台，点击店铺名称，再点击 **View Dev Dashboard**。（[Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard)）
 3. 在 **Apps** 页选择 **Create app**，再选择 **Start from Dev Dashboard**。给应用起名，然后选择 **Create**。（[Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard)，第 1 步）
 4. 在应用的 **Versions** 页创建一个版本，照下面填好，然后发布。（同一页，第 2 步）
-   - **App URL**：这个应用不嵌在 Shopify 后台里，填 Shopify 给的默认地址 `https://shopify.dev/apps/default-app-home`。
+   - **App URL**：这个应用不嵌在 Shopify 后台里，填 Shopify 给的地址 `https://shopify.dev/apps/default-app-home`。
    - **Allowed redirection URL(s)**：留空。
    - **Webhooks API version**：一般选最新的版本。
    - **Scopes**：勾选以下权限。

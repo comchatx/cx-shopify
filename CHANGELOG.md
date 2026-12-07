@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- The README's App URL step, in English and Chinese, calls `https://shopify.dev/apps/default-app-home` the address Shopify gives, not its default.
+
 ## 0.1.2
 
 - Templates the Plugins page draws under Try it: `refunds`, `payout-match`, `stock-runout` in `prompts/`, each one task in the seller's words, its Chinese in `comchatx.prompts`.

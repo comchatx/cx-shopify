@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-shopify",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Checks your Shopify orders, payouts and stock.",
   "license": "MIT",
   "author": "ComChatX",
