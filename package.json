@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-shopify",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Checks your Shopify orders, payouts and stock.",
   "license": "MIT",
   "author": "ComChatX",
@@ -17,10 +17,14 @@
   "pi": {
     "skills": [
       "./skills"
+    ],
+    "prompts": [
+      "./prompts"
     ]
   },
   "files": [
     "skills",
+    "prompts",
     "README.zh-CN.md"
   ],
   "scripts": {
@@ -53,6 +57,17 @@
       "shopify": {
         "zh": "读取你的 Shopify 店铺：订单、打款、商品和库存；授予了写入权限，也能修改。",
         "en": "Reads your Shopify store: orders, payouts, products and stock; with a write scope granted, it can change them too."
+      }
+    },
+    "prompts": {
+      "refunds": {
+        "zh": "按商品列出上个月 Shopify 的退款，并核对每笔钱是否已退回给顾客。"
+      },
+      "payout-match": {
+        "zh": "把上个月每笔 Shopify Payments 打款对到它的订单、退款和手续费，列出对不上的。"
+      },
+      "stock-runout": {
+        "zh": "按最近 60 天的订单，找出 30 天内会卖完的商品，以及它们现在的库存在哪些地点。"
       }
     },
     "source": {
