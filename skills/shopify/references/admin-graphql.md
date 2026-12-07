@@ -17,7 +17,7 @@ Facts from Shopify's pages, read 2026-12-07; each section names its page. Where 
 ## Shopify Payments
 
 - `query { shopifyPaymentsAccount { … } }` is the store's Shopify Payments account, reached with the `read_shopify_payments` or `read_shopify_payments_accounts` scope. <https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount>
-- Its `payouts` connection is every payout to the bank account, each with `net`, `issuedAt`, `status`, `transactionType` and `summary`; its `balanceTransactions` connection is each movement of the balance, with a `hideTransfers` argument.
+- Its `payouts` connection is every payout to the bank account, each with `net`, `issuedAt`, `status`, `transactionType` and `summary`; what each field holds, the filters `payouts` takes and the values of `status` are on <https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsPayout> and the pages it links; its `balanceTransactions` connection is each movement of the balance, with a `hideTransfers` argument.
 - Shopify's page says a payout needs the `view_payouts` permission of a staff member. Whether a token traded with the app's Client ID and secret passes that check is not established (below).
 - A store with no Shopify Payments has no such account.
 

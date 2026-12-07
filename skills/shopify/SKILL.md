@@ -27,20 +27,26 @@ Shopify's reference: <https://shopify.dev/docs/api/admin-graphql>.
 
 - GraphQL errors can come inside a `200`. A whole `200` lands as an answer whatever its body says, so read `errors[]` and `errors[].extensions.code` before `data`: `ACCESS_DENIED` (a scope or permission the app lacks), `THROTTLED` (the bucket is empty), `MAX_COST_EXCEEDED` (one query asks for more than a query may cost), `SHOP_INACTIVE`, `INTERNAL_SERVER_ERROR`; Shopify says others may appear.
 - A field the store's plan withholds, such as protected customer data, comes back as Shopify gives it, with its errors.
-- Every reply's `extensions.cost` holds `requestedQueryCost`, `actualQueryCost` and `throttleStatus` (`maximumAvailable`, `currentlyAvailable`, `restoreRate`): the store's own bucket now. A query's maximum cost and each plan's restore rate are on <https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits>. The difference between the requested and the actual cost is refunded to the bucket.
+- Shopify's reply carries `extensions.cost`, holding `requestedQueryCost`, `actualQueryCost` and `throttleStatus` (`maximumAvailable`, `currentlyAvailable`, `restoreRate`): the store's own bucket now. A query's maximum cost and each plan's restore rate are on <https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits>. The difference between the requested and the actual cost is refunded to the bucket.
 - A status outside `2xx` is a failure with Shopify's reply kept; a `401` names a token the store did not accept.
 
 ## The version
 
-Shopify releases a version each quarter and supports each for at least 12 months. The supported versions, and which is latest stable, are in the table on <https://shopify.dev/docs/api/usage/versioning>. A request naming a version Shopify no longer serves is answered by the oldest version it still serves, and every reply's `X-Shopify-API-Version` header (in `--json`, `http_headers`) names the version that answered.
+Shopify releases a version each quarter and supports each for at least 12 months. The supported versions, and which is latest stable, are in the table on <https://shopify.dev/docs/api/usage/versioning>, which the box reads itself (`curl`); on 2026-12-07 it named `2026-10` latest stable. A request naming a version Shopify no longer serves is answered by the oldest version it still serves, and every reply's `X-Shopify-API-Version` header (in `--json`, `http_headers`) names the version that answered.
 
 ## Reading much
 
+- Each query's page in Shopify's reference (`https://shopify.dev/docs/api/admin-graphql/latest/queries/<name>`, an object's connection on its object's page) lists the filters its `query` argument takes and its sort keys; a filter one connection takes another may not.
+
 - A connection pages with `first`/`after` (or `last`/`before`), at most 250 nodes a page, and `pageInfo { hasNextPage endCursor }`. One connection reaches at most 25,000 objects: past that, split by a filter such as date windows on `query`, or export in bulk.
 - A bulk export is one `bulkOperationRunQuery` mutation, polled until `COMPLETED`, then a JSONL file at its `url`. Its steps, limits and the owner's switch: [references/admin-graphql.md](references/admin-graphql.md).
+
+## What a reply is
+
+A reply is the store as it stood when Shopify answered: an order's totals, a payout's status and an inventory quantity can change after it, and the reply does not say for how long it holds.
 
 ## What was granted
 
 The token carries what the owner ticked when they installed the store's app; nothing is narrowed. `GET /admin/oauth/access_scopes.json` (no version in the path) answers `{"access_scopes":[{"handle":…}]}`, and `query { currentAppInstallation { accessScopes { handle } } }` answers the same through GraphQL. The door checks the seller's fields with that `GET` when they are saved.
 
-Orders, money fields, Shopify Payments, inventory, bulk steps and what is not established: [references/admin-graphql.md](references/admin-graphql.md).
+Orders and which of their totals is which, money fields, Shopify Payments, inventory, bulk steps and what is not established: [references/admin-graphql.md](references/admin-graphql.md).
