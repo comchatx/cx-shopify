@@ -1,7 +1,7 @@
 {
   "name": "@comchatx/cx-shopify",
   "version": "0.1.0",
-  "description": "REPLACE: the card's line in English, written by the copy page the guide names.",
+  "description": "Checks your Shopify orders, payouts and stock.",
   "license": "MIT",
   "author": "ComChatX",
   "homepage": "https://github.com/comchatx/cx-shopify#readme",
@@ -28,9 +28,9 @@
     "test": "vitest run"
   },
   "comchatx": {
-    "name": "REPLACE: the name the Plugins page prints",
-    "nameZh": "REPLACE: the name in Chinese",
-    "about": "REPLACE: the card's line in Chinese",
+    "name": "Shopify Admin API",
+    "nameZh": "Shopify 后台接口",
+    "about": "查你 Shopify 店铺的订单、打款和库存。",
     "mark": {
       "line": "REPLACE"
     },
@@ -48,20 +48,20 @@
       "fields": {
         "store": {
           "label": {
-            "en": "REPLACE",
-            "zh": "REPLACE"
+            "en": "myshopify.com URL",
+            "zh": "myshopify.com URL"
           }
         },
         "client_id": {
           "label": {
-            "en": "REPLACE",
-            "zh": "REPLACE"
+            "en": "Client ID",
+            "zh": "Client ID"
           }
         },
         "client_secret": {
           "label": {
-            "en": "REPLACE",
-            "zh": "REPLACE"
+            "en": "Client secret",
+            "zh": "Client secret"
           }
         }
       }

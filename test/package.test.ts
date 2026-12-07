@@ -57,3 +57,15 @@ it("ships the one skill the gate's manifest names, skills/shopify/SKILL.md, and 
   expect(Object.keys(manifest.comchatx.skills)).toEqual(["shopify"]);
   for (const readme of ["README.md", "README.zh-CN.md"]) expect(readFileSync(join(ROOT, readme), "utf8"), readme).not.toMatch(/^# /m);
 });
+
+it("the name, the card line, its Chinese and the three field labels are the signed words", () => {
+  const field = manifest.comchatx as unknown as { name: string; nameZh: string; about: string; source: { fields: Record<string, { label: { en: string; zh: string } }> } };
+  expect([field.name, field.nameZh]).toEqual(["Shopify Admin API", "Shopify 后台接口"]);
+  expect((manifest as unknown as { description: string }).description).toBe("Checks your Shopify orders, payouts and stock.");
+  expect(field.about).toBe("查你 Shopify 店铺的订单、打款和库存。");
+  expect(Object.fromEntries(Object.entries(field.source.fields).map(([name, { label }]) => [name, label]))).toEqual({
+    store: { en: "myshopify.com URL", zh: "myshopify.com URL" },
+    client_id: { en: "Client ID", zh: "Client ID" },
+    client_secret: { en: "Client secret", zh: "Client secret" },
+  });
+});

@@ -9,6 +9,10 @@ A [pi](https://pi.dev) package that lets cx read the seller's own Shopify store 
 - **`dependencies` names `cx-sources`**, which installs with it and gives cx the `cx raw` door. The layout of `package.json` and its `comchatx` field follows `@comchatx/cx-s3-storage`; the skill's form and its one reference follow `cx-amazon-sp-api`.
 - **The `comchatx` field** carries the card's words, the skill's line, the mark and the data source, `source`: its name, `shopify`, a help link, and the label of each of the three fields the Settings form asks for (`store`, `client_id`, `client_secret`), in both languages.
 
+## The owner's steps
+
+The README's "Connecting your store" is written from Shopify's pages, each named after its step. None of it was seen on a real screen: the Dev Dashboard's labels, the install prompt's wording and where the admin's Domains page sits are as Shopify's pages give them, and a store walk settles them. What was not established without a store is listed at the end of `skills/shopify/references/admin-graphql.md`.
+
 ## Tests
 
 `npm run typecheck` and `npm test`. `test/package.test.ts`: the pinned pi lists the skill the `comchatx` field names; the package ships its skill, its READMEs and its licence, and nothing else; the source and its three fields, each labelled in both languages; the one skill the gate's manifest names, and READMEs with no title. `test/template.test.ts` fails until no placeholder of the template is left.
