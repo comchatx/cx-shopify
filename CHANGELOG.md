@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- No change to the plugin; first release from the repository's workflow.
+
 ## 0.1.0
 
 - The Shopify source's box half: one skill and its reference for the Admin GraphQL API through `cx raw shopify`, the owner's steps, and the source's three fields in the `comchatx` field.
