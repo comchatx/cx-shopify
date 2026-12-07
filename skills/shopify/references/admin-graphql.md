@@ -10,7 +10,7 @@ Facts from Shopify's pages, read 2026-12-07; each section names its page. Where 
 ## Orders, refunds and returns
 
 - `orders` sorts by `PROCESSED_AT` unless `sortKey` names another key, such as `CREATED_AT`. Its `query` lists `created_at`, `processed_at` and `updated_at` among its date filters, and no refund date. <https://shopify.dev/docs/api/admin-graphql/latest/queries/orders>
-- By default only the last 60 days of a store's orders can be read; `read_all_orders`, declared beside `read_orders`, reaches the older ones. <https://shopify.dev/docs/api/admin-graphql/latest/objects/Order>, <https://shopify.dev/docs/api/usage/access-scopes>
+- By default only the last 60 days of a store's orders can be read; `read_all_orders`, declared beside `read_orders` or `write_orders`, reaches the older ones. <https://shopify.dev/docs/api/admin-graphql/latest/objects/Order>, <https://shopify.dev/docs/api/usage/access-scopes>
 - A `MoneyBag` holds one amount twice: `shopMoney` in the store's base currency and `presentmentMoney` in the currency the customer chose. <https://shopify.dev/docs/api/admin-graphql/latest/objects/MoneyBag>
 - Three totals, each a `MoneyBag` and each including taxes and discounts: `originalTotalPriceSet`, at the time the order was created; `totalPriceSet`, before returns; `currentTotalPriceSet`, after returns.
 - A `Refund` carries `processedAt`, when it was processed, and its `transactions`; Shopify's page says a refund's existence does not guarantee the money was returned to the customer. <https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund>
@@ -22,8 +22,8 @@ Facts from Shopify's pages, read 2026-12-07; each section names its page. Where 
 <https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount>
 
 - `query { shopifyPaymentsAccount { … } }` is the store's Shopify Payments account; the object needs `read_shopify_payments` or `read_shopify_payments_accounts`. The query's page describes the account as for merchants using Shopify Payments and does not say what it answers for a store without one.
-- `payouts` are payouts in both directions: `transactionType` is the direction, into the bank account or back to Shopify Payments. They sort by `ISSUED_AT` unless `sortKey` names another; the argument `transactionType` filters the direction, and `query` lists `issued_at`, `status`, `amount`, `currency`, `id`, `ledger_type`, `bank_account` and `transaction_dates`.
-- `balanceTransactions` are each movement of the balance, with `amount`, `fee`, `net`, `transactionDate`, `type` and `associatedPayout`. They sort by `PROCESSED_AT` unless `sortKey` names another; `hideTransfers` leaves out transfers, and `query` lists `payout_date`, `payout_status`, `processed_at`, `created_at`, `available_on`, `payments_transfer_id`, `transaction_type`, `currency`, `id`, `payment_method_name`, `credit_card_last4` and `tax_reporting_exempt`. <https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction>
+- `payouts` are payouts in both directions: `transactionType` is the direction, into the bank account or back to Shopify Payments. They sort by `ISSUED_AT` unless `sortKey` names another; the argument `transactionType` filters the direction, and `query` takes `issued_at` and `status` among the filters the page lists for `payouts`.
+- `balanceTransactions` are each movement of the balance, with `amount`, `fee`, `net`, `transactionDate`, `type` and `associatedPayout`. They sort by `PROCESSED_AT` unless `sortKey` names another; `hideTransfers` leaves out transfers, and `query` takes `payout_date`, `processed_at` and `payments_transfer_id` among the filters the page lists for `balanceTransactions`. <https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction>
 - `read_shopify_payments_payouts` is the scope for payouts and balance transactions (<https://shopify.dev/docs/api/usage/access-scopes>). The payout, balance transaction and associated payout pages each print "The user must have the `view_payouts` permission"; what that means for a token from this grant is not established (below).
 
 ## Inventory
@@ -38,7 +38,7 @@ Facts from Shopify's pages, read 2026-12-07; each section names its page. Where 
 
 - **The owner's switch.** The store's app must have bulk queries enabled: in the Dev Dashboard, the app's Settings, Access requests, where access is granted at once without review. An app that has started no bulk query in the last 31 days must have it enabled again. A bulk query the app is not enabled for is refused with an access-denied error.
 - **The bulk query's own rules**, not an ordinary query's: one top-level field; at least one connection, at most five; connections nested at most two deep; each connection's type implements `Node`; no top-level `node` or `nodes`. The operation must finish within 10 days.
-- **Start.** `mutation { bulkOperationRunQuery(query: """…""") { bulkOperation { id status } userErrors { field message } } }`. Shopify checks the query and answers its refusals in `userErrors`, with no operation started. The argument `groupObjects` puts each child under its parent in the file, and Shopify says it slows the operation and makes a timeout likelier. <https://shopify.dev/docs/api/admin-graphql/latest/mutations/bulkOperationRunQuery>
+- **Start.** `mutation { bulkOperationRunQuery(query: """…""") { bulkOperation { id status } userErrors { field message } } }`. Shopify validates the supplied query and gives its errors in `userErrors`; a top-level `errors[]` can still come. `groupObjects: true` groups each child under its parent in the file, and Shopify says grouping slows the operation and makes a timeout likelier. <https://shopify.dev/docs/api/admin-graphql/latest/mutations/bulkOperationRunQuery>
 - **Poll.** `query { bulkOperation(id: "<id>") { status errorCode url partialDataUrl } }` (from 2026-01; before it, `currentBulkOperation`). Each poll is a call through the door. The statuses are `CREATED`, `RUNNING`, `COMPLETED`, `FAILED` (its reason in `errorCode`), `CANCELING`, `CANCELED` and `EXPIRED` (the result's address has expired). <https://shopify.dev/docs/api/admin-graphql/latest/enums/BulkOperationStatus>
 - **The file.** On `COMPLETED`, `url` is a signed address of a JSONL file, or null where the query found nothing. On `FAILED` with some data read, `partialDataUrl` holds what was read before the failure: part of the export only. Both addresses expire after seven days.
 - **Download.** The address carries its own signature, so the box fetches it itself, with `curl` or any HTTP client, and no secret. It is not a request through the door: no receipt, and no record of the door holds it.
@@ -68,7 +68,7 @@ Without a real store, these were not seen:
 - Whether Shopify limits how often the pair can be traded for a token.
 - Whether a token traded with the app's pair passes a check that names a staff member's permission, such as `view_payouts` on payouts and balance transactions.
 - What a month of orders costs in points and time read page by page, and how long a bulk export of it runs.
-- Which protected customer data the store's plan gives this app.
+- Which protected customer data types and fields this app can access.
 - Whether `GET /admin/oauth/access_scopes.json` answers an app made in the Dev Dashboard.
 - Whether Shopify asks an app in the store's own organisation to delete what it read after a period; no Shopify page read gives one.
 - The Dev Dashboard's screens and the install prompt as an owner sees them.

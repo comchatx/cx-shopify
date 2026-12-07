@@ -8,17 +8,17 @@ Some things you can ask:
 
 ## Connecting your store
 
-The store's owner makes an app for the store in Shopify's Dev Dashboard and gives cx the store's myshopify.com URL and the app's Client ID and Client secret.
+The person step 1 names makes an app for the store in Shopify's Dev Dashboard, then enters the store's myshopify.com URL and the app's Client ID and Client secret in the Shopify plugin's settings in ComChatX.
 
 1. You need a Shopify user with app development permissions in the organisation the store belongs to. The app and the store must belong to the same organisation; owning a store, or having an app installed on it, does not place it in your organisation. ([Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), requirements; [client credentials grant](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant))
-2. In the store's admin, click the store name, then **View Dev Dashboard**. ([Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard))
+2. On desktop, in the store's admin, click the store name, then **View Dev Dashboard**. ([Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard))
 3. On **Apps**, select **Create app**, then **Start from Dev Dashboard**. Name the app, then select **Create**. ([Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), step 1)
-4. On the app's **Versions** page, fill in the version, then select **Release**. (Same page, step 2)
+4. On the app's **Versions** page, create a version, fill it in as below, then release it. (Same page, step 2)
    - **App URL**: this app is not embedded in the Shopify admin, so enter Shopify's default, `https://shopify.dev/apps/default-app-home`.
    - **Allowed redirection URL(s)**: leave it empty.
-   - **Webhooks API version**: Shopify suggests the newest version.
+   - **Webhooks API version**: typically the newest version.
    - **Scopes**: tick these.
-     - `read_orders` and `read_all_orders`. `read_all_orders` reaches orders older than 60 days, works only beside `read_orders`, and needs no Shopify approval for an app made in the Dev Dashboard under the store's own organisation. ([Access scopes](https://shopify.dev/docs/api/usage/access-scopes), orders permissions)
+     - `read_orders` and `read_all_orders`. `read_all_orders` reaches orders older than 60 days when declared beside `read_orders` or `write_orders`; here its companion is `read_orders`. It needs no Shopify approval for an app made in the Dev Dashboard under the store's own organisation. ([Access scopes](https://shopify.dev/docs/api/usage/access-scopes), orders permissions)
      - `read_shopify_payments_accounts` and `read_shopify_payments_payouts`
      - `read_products`, `read_inventory` and `read_locations`
 

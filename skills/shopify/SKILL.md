@@ -23,24 +23,24 @@ Shopify's reference: <https://shopify.dev/docs/api/admin-graphql>.
 - The platform holds the seller's three saved fields: the store address, the app's Client ID and its Client secret. The box holds none. On every call the door trades the pair at the store for a token and attaches it as `X-Shopify-Access-Token`; no token is kept. A request naming that header is refused. The plugin's Settings never shows a saved secret again; the app's Settings in Shopify's Dev Dashboard still shows it.
 - A trade Shopify refuses ends the call before the request is sent: the receipt says `client-credentials trade, HTTP <status>` with Shopify's words. A store address that is not a `myshopify.com` address is refused before anything is sent, in the door's sentence.
 - A `GET` or `HEAD` with a body, `TRACE`, `CONNECT` and `TRACK` are not sent. No redirect is followed, and the door retries nothing.
-- One reply is kept up to 16 MiB; a call that failed lands what came. A bulk export's file is not a reply of the door's: the box downloads it itself.
+- One reply is kept up to 16 MiB. A call the store answered with a failure lands the store's reply, if one came, within that bound; a refused trade sends no request. A bulk export's file is not a reply of the door's: the box downloads it itself.
 
 ## What Shopify answers
 
-- Many errors come inside a `200`. A reply's body holds `data`, and may hold `errors[]` beside it, each with `extensions.code`; a `200` does not mean every field answered, and a field that failed can read `null` in `data`. The codes Shopify's page lists, in its words: `ACCESS_DENIED`, "the client doesn't have correct authentication credentials"; `THROTTLED`, "the client has exceeded the rate limit"; `SHOP_INACTIVE`; `INTERNAL_SERVER_ERROR`. Others may appear, `MAX_COST_EXCEEDED` among them.
+- Many errors come inside a `200`. A reply's body can hold `data`, `errors[]`, or both, and an error may carry a code in `extensions.code`; a `200` does not mean every field answered, and a field that failed can read `null` in `data`. The codes Shopify's page lists, in its words: `ACCESS_DENIED`, "the client doesn't have correct authentication credentials"; `THROTTLED`, "the client has exceeded the rate limit"; `SHOP_INACTIVE`; `INTERNAL_SERVER_ERROR`. Others may appear, `MAX_COST_EXCEEDED` among them.
 - Protected customer data: a missing scope answers `ACCESS_DENIED`; a type the app is not approved for answers a `200` with an error; a field the app is not approved for is redacted (<https://shopify.dev/docs/apps/launch/protected-customer-data>).
 - A reply may carry `extensions.cost`: `requestedQueryCost`, `actualQueryCost` and `throttleStatus` (`maximumAvailable`, `currentlyAvailable`, `restoreRate`). The limit is per app and store. How a cost is computed, a query's maximum cost and each plan's restore rate are on <https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits>.
 - A status outside `2xx` is a failure with Shopify's reply kept; Shopify's page names `402`, `403`, `423` and `5xx` among them.
 
 ## The version
 
-Shopify releases a version each quarter and supports each stable version for at least 12 months. The supported versions are in the table on <https://shopify.dev/docs/api/usage/versioning>. A request naming a version Shopify no longer serves is answered by the oldest stable version it still serves, and the reply's `X-Shopify-API-Version` header (in `--json`, `http_headers`, in any letter case) names the version that answered.
+Shopify releases a version each quarter and supports each stable version for at least 12 months. The supported versions are in the table on <https://shopify.dev/docs/api/usage/versioning>. A request naming a version Shopify no longer serves is answered by the oldest stable version it still serves, and the reply's `X-Shopify-API-Version` header (in `--json`, at `paths[].http_headers`, in any letter case) names the version that answered.
 
 ## Reading much
 
 - A connection pages forward with `first`/`after` and `pageInfo { hasNextPage endCursor }`, or back with `last`/`before` and `pageInfo { hasPreviousPage startCursor }`, at most 250 nodes a page. One connection reaches at most 25,000 objects, and a count above that answers 25,001.
 - A connection's `query` takes the filters its page lists; a field it does not list is ignored, and every row is returned (<https://shopify.dev/docs/api/usage/search-syntax>).
-- A bulk export is one `bulkOperationRunQuery` mutation, whose `userErrors` hold Shopify's refusal of the query, then polls of its status. `COMPLETED` gives a `url`, null where the query found nothing; `FAILED` may give a `partialDataUrl`, part of the export only; `CANCELED` and `EXPIRED` end it. A bulk query has rules of its own. Steps, rules and the owner's switch: [references/admin-graphql.md](references/admin-graphql.md).
+- A bulk export is one `bulkOperationRunQuery` mutation, whose `userErrors` hold Shopify's validation errors for the supplied query (a top-level `errors[]` can still come), then polls of its status. `COMPLETED` gives a `url`, null where the query found nothing; `FAILED` may give a `partialDataUrl`, part of the export only; `CANCELED` ends it; `EXPIRED` means the result's address has expired. A bulk query has rules of its own. Steps, rules and the owner's switch: [references/admin-graphql.md](references/admin-graphql.md).
 
 ## What was granted
 
