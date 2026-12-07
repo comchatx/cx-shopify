@@ -1,10 +1,10 @@
-REPLACE: what cx gets done with the plugin, then the data and how far it reaches. WRITING-A-PACKAGE.md, "Shipping it", gives this README's order, and the copy page it names gives its words.
+Connect your Shopify store to cx so it can read the store's orders, refunds, Shopify Payments payouts, products and inventory at each location. The steps below grant reads only; a write scope you add lets cx change what that scope covers. It connects through the Admin API, Shopify's official interface, with an app made for the store in Shopify.
 
 Some things you can ask:
 
-- REPLACE
-- REPLACE
-- REPLACE
+- How many orders did my Shopify store take last month, and for how much?
+- Which Shopify Payments payouts reached my bank account last week, and for how much?
+- How much of each product is left at each location?
 
 ## Connecting your store
 
@@ -33,8 +33,8 @@ To add a scope later, release a new version of the app with it, then approve the
 
 ## What it costs
 
-REPLACE
+Nothing from ComChatX. Shopify limits how much the store's app can read and write each second, by the store's plan.
 
 ## What it needs
 
-REPLACE
+Someone with app development permissions in the store's Shopify organisation creates an app for the store and gives its myshopify.com URL, Client ID and Client secret. These stay with ComChatX and are never given to cx.

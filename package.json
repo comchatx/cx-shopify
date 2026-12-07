@@ -38,8 +38,8 @@
     "order": 23,
     "skills": {
       "shopify": {
-        "zh": "REPLACE: what the skill tells cx, in Chinese",
-        "en": "REPLACE: what the skill tells cx, in English"
+        "zh": "读取你的 Shopify 店铺：订单、打款、商品和库存；授予了写入权限，也能修改。",
+        "en": "Reads your Shopify store: orders, payouts, products and stock; with a write scope granted, it can change them too."
       }
     },
     "source": {
