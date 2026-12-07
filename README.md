@@ -14,7 +14,7 @@ The person step 1 names makes an app for the store in Shopify's Dev Dashboard, t
 2. On desktop, in the store's admin, click the store name, then **View Dev Dashboard**. ([Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard))
 3. On **Apps**, select **Create app**, then **Start from Dev Dashboard**. Name the app, then select **Create**. ([Create apps using the Dev Dashboard](https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard), step 1)
 4. On the app's **Versions** page, create a version, fill it in as below, then release it. (Same page, step 2)
-   - **App URL**: this app is not embedded in the Shopify admin, so enter Shopify's default, `https://shopify.dev/apps/default-app-home`.
+   - **App URL**: this app is not embedded in the Shopify admin, so enter the address Shopify gives, `https://shopify.dev/apps/default-app-home`.
    - **Allowed redirection URL(s)**: leave it empty.
    - **Webhooks API version**: typically the newest version.
    - **Scopes**: tick these.
